@@ -1,0 +1,338 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Core user profile, onboarding state, subscription plan, and AI agent automation configuration.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 320 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "headline": { "type": "string", "maxLength": 180 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "portfolioUrl": { "type": "string", "maxLength": 300 },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "onboardingStep": { "type": "integer" },
+        "profileVerified": { "type": "boolean" },
+        "agentMode": { "type": "string", "enum": ["manual", "assisted", "autopilot"] },
+        "agentState": { "type": "string", "enum": ["active", "paused", "searching", "evaluating", "preparing", "waiting_authorization"] },
+        "emergencyStopped": { "type": "boolean" },
+        "subscriptionTier": { "type": "string", "enum": ["free", "pro", "autopilot"] },
+        "maxDailyApplications": { "type": "integer" },
+        "maxWeeklyApplications": { "type": "integer" },
+        "followUpDaysFirst": { "type": "integer" },
+        "followUpDaysSecond": { "type": "integer" },
+        "emailAutoReplyCategories": { "type": "array" },
+        "lastAgentRunAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "agentMode", "agentState", "emergencyStopped", "subscriptionTier", "onboardingCompleted", "profileVerified", "createdAt", "updatedAt"]
+    },
+    "KnowledgeItem": {
+      "title": "KnowledgeItem",
+      "description": "Verified professional knowledge record extracted from CV or user-authored.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["experience", "education", "skill", "certification", "project", "achievement", "language", "reference"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "organization": { "type": "string", "maxLength": 200 },
+        "period": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "verificationStatus": { "type": "string", "enum": ["verified", "user_confirmed", "imported_unverified", "user_corrected", "expired"] },
+        "source": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "itemType", "title", "verificationStatus", "source", "createdAt", "updatedAt"]
+    },
+    "CareerTrack": {
+      "title": "CareerTrack",
+      "description": "Configurable career path with titles, target countries, sponsorship and salary rules.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "desiredTitles": { "type": "array" },
+        "requiredSkills": { "type": "array" },
+        "preferredCountries": { "type": "array" },
+        "excludedEmployers": { "type": "array" },
+        "remotePreference": { "type": "string", "enum": ["remote_global", "remote_local", "hybrid", "onsite", "any"] },
+        "employmentTypes": { "type": "array" },
+        "visaSponsorshipPreference": { "type": "string", "enum": ["required", "preferred", "not_needed"] },
+        "minSalary": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "maxDailyApplications": { "type": "integer" },
+        "isPaused": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "desiredTitles", "preferredCountries", "remotePreference", "visaSponsorshipPreference", "isPaused", "createdAt", "updatedAt"]
+    },
+    "MasterCv": {
+      "title": "MasterCv",
+      "description": "Uploaded master CV document text and parsing status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "maxLength": 255 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "integer" },
+        "extractedText": { "type": "string", "maxLength": 35000 },
+        "extractionStatus": { "type": "string", "enum": ["pending", "extracted", "verified", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fileName", "mimeType", "sizeBytes", "extractedText", "extractionStatus", "createdAt", "updatedAt"]
+    },
+    "DiscoveredJob": {
+      "title": "DiscoveredJob",
+      "description": "Discovered employment opportunity with matching score and sponsorship intelligence.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fingerprint": { "type": "string", "maxLength": 200 },
+        "title": { "type": "string", "maxLength": 220 },
+        "company": { "type": "string", "maxLength": 180 },
+        "location": { "type": "string", "maxLength": 160 },
+        "country": { "type": "string", "maxLength": 80 },
+        "remoteScope": { "type": "string", "enum": ["international_remote", "country_remote", "hybrid", "onsite"] },
+        "employmentType": { "type": "string", "maxLength": 60 },
+        "salaryText": { "type": "string", "maxLength": 120 },
+        "source": { "type": "string", "maxLength": 80 },
+        "applicationUrl": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 15000 },
+        "requiredSkills": { "type": "array" },
+        "sponsorshipStatus": { "type": "string", "enum": ["confirmed", "explicitly_stated", "not_specified", "unverified", "not_offered"] },
+        "riskFlag": { "type": "string", "enum": ["verified_source", "incomplete_details", "suspicious", "expired"] },
+        "matchScore": { "type": "integer" },
+        "matchCategory": { "type": "string", "enum": ["Excellent match", "Strong match", "Moderate match", "Weak match", "Not eligible", "Pending"] },
+        "matchExplanation": { "type": "string", "maxLength": 2000 },
+        "matchingSkills": { "type": "array" },
+        "missingSkills": { "type": "array" },
+        "discoveredAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fingerprint", "title", "company", "source", "applicationUrl", "sponsorshipStatus", "riskFlag", "matchScore", "matchCategory", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Tracked job application record with submission evidence and stage pipeline.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "maxLength": 128 },
+        "company": { "type": "string", "maxLength": 180 },
+        "jobTitle": { "type": "string", "maxLength": 220 },
+        "source": { "type": "string", "maxLength": 80 },
+        "applicationUrl": { "type": "string", "maxLength": 500 },
+        "country": { "type": "string", "maxLength": 80 },
+        "matchScore": { "type": "integer" },
+        "stage": { "type": "string", "enum": ["Discovered", "Evaluating", "Qualified", "Preparing Application", "Ready for Submission", "Submitted", "Acknowledged", "Under Review", "Interview Invited", "Assessment", "Second Interview", "Final Interview", "Offer Received", "Rejected", "Withdrawn", "Closed"] },
+        "modeUsed": { "type": "string", "enum": ["manual", "assisted", "autopilot"] },
+        "cvDocumentId": { "type": "string", "maxLength": 128 },
+        "coverLetterId": { "type": "string", "maxLength": 128 },
+        "submissionStatus": { "type": "string", "enum": ["not_submitted", "awaiting_approval", "verified_submitted", "submission_status_unknown", "failed"] },
+        "confirmationReference": { "type": "string", "maxLength": 250 },
+        "submissionEvidence": { "type": "string", "maxLength": 1000 },
+        "appliedAt": { "type": "string", "maxLength": 64 },
+        "nextFollowUpAt": { "type": "string", "maxLength": 64 },
+        "followUpCount": { "type": "integer" },
+        "followUpStopped": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "company", "jobTitle", "stage", "modeUsed", "submissionStatus", "followUpCount", "followUpStopped", "createdAt", "updatedAt"]
+    },
+    "GeneratedDocument": {
+      "title": "GeneratedDocument",
+      "description": "Tailored CV, cover letter, or application screening answer document.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["cv", "cover_letter", "application_answer"] },
+        "title": { "type": "string", "maxLength": 220 },
+        "template": { "type": "string", "maxLength": 80 },
+        "jobId": { "type": "string", "maxLength": 128 },
+        "company": { "type": "string", "maxLength": 180 },
+        "jobTitle": { "type": "string", "maxLength": 220 },
+        "contentMarkdown": { "type": "string", "maxLength": 25000 },
+        "structuredJson": { "type": "string", "maxLength": 25000 },
+        "qualityNotes": { "type": "string", "maxLength": 1500 },
+        "version": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "title", "template", "contentMarkdown", "version", "createdAt", "updatedAt"]
+    },
+    "EmailRecord": {
+      "title": "EmailRecord",
+      "description": "Classified recruitment email synchronized from Gmail.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gmailMessageId": { "type": "string", "maxLength": 180 },
+        "threadId": { "type": "string", "maxLength": 180 },
+        "fromAddress": { "type": "string", "maxLength": 320 },
+        "subject": { "type": "string", "maxLength": 300 },
+        "snippet": { "type": "string", "maxLength": 2000 },
+        "receivedAt": { "type": "string", "maxLength": 64 },
+        "category": { "type": "string", "enum": ["Application Acknowledgement", "Interview Invitation", "Technical Assessment", "Rejection", "Job Offer", "Recruiter Enquiry", "Document Request", "Follow-up Response", "Newsletter", "Spam/Suspicious"] },
+        "linkedApplicationId": { "type": "string", "maxLength": 128 },
+        "suggestedReply": { "type": "string", "maxLength": 5000 },
+        "replyStatus": { "type": "string", "enum": ["none", "drafted", "sent"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "gmailMessageId", "fromAddress", "subject", "category", "replyStatus", "createdAt", "updatedAt"]
+    },
+    "InterviewRecord": {
+      "title": "InterviewRecord",
+      "description": "Scheduled interview, calendar sync metadata, AI preparation briefing, and mock interview feedback.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicationId": { "type": "string", "maxLength": 128 },
+        "company": { "type": "string", "maxLength": 180 },
+        "jobTitle": { "type": "string", "maxLength": 220 },
+        "scheduledAt": { "type": "string", "maxLength": 64 },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "format": { "type": "string", "enum": ["video", "phone", "onsite", "assessment"] },
+        "meetingLink": { "type": "string", "maxLength": 500 },
+        "interviewer": { "type": "string", "maxLength": 180 },
+        "calendarEventId": { "type": "string", "maxLength": 200 },
+        "prepBriefing": { "type": "string", "maxLength": 20000 },
+        "mockFeedbackSummary": { "type": "string", "maxLength": 8000 },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "company", "jobTitle", "scheduledAt", "format", "status", "createdAt", "updatedAt"]
+    },
+    "AgentTask": {
+      "title": "AgentTask",
+      "description": "Autonomous agent execution task and log entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "taskType": { "type": "string", "enum": ["discover_jobs", "match_jobs", "tailor_cv", "prepare_application", "sync_emails", "interview_prep", "follow_up"] },
+        "status": { "type": "string", "enum": ["pending", "running", "completed", "failed", "cancelled", "awaiting_authorization"] },
+        "targetTitle": { "type": "string", "maxLength": 220 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "errorMessage": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "taskType", "status", "targetTitle", "summary", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification record with deduplication key.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventType": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 600 },
+        "dedupeKey": { "type": "string", "maxLength": 160 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "eventType", "title", "message", "dedupeKey", "read", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and application audit log entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 120 },
+        "actor": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "action", "actor", "details", "createdAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Admin-managed SaaS plan limits, pricing, and job source registry.",
+      "type": "object",
+      "properties": {
+        "freeMonthlyCvLimit": { "type": "integer" },
+        "proMonthlyPriceUsd": { "type": "number" },
+        "autopilotMonthlyPriceUsd": { "type": "number" },
+        "proMonthlyPriceNgn": { "type": "number" },
+        "autopilotMonthlyPriceNgn": { "type": "number" },
+        "defaultAiProvider": { "type": "string", "enum": ["gemini", "anthropic", "openai"] },
+        "enabledSources": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["freeMonthlyCvLimit", "proMonthlyPriceUsd", "autopilotMonthlyPriceUsd", "defaultAiProvider", "enabledSources", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user career profile and agent configuration."
+    },
+    "/users/{userId}/knowledge/{itemId}": {
+      "schema": { "$ref": "#/entities/KnowledgeItem" },
+      "description": "Verified professional knowledge items owned by the user."
+    },
+    "/users/{userId}/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/CareerTrack" },
+      "description": "User career tracks and employment preferences."
+    },
+    "/users/{userId}/masterCvs/{cvId}": {
+      "schema": { "$ref": "#/entities/MasterCv" },
+      "description": "Uploaded master CVs and extracted text."
+    },
+    "/users/{userId}/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/DiscoveredJob" },
+      "description": "Discovered job opportunities and compatibility evaluations."
+    },
+    "/users/{userId}/applications/{appId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Tracked applications and submission evidence."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/GeneratedDocument" },
+      "description": "Tailored CVs, cover letters, and screening answers."
+    },
+    "/users/{userId}/emails/{emailId}": {
+      "schema": { "$ref": "#/entities/EmailRecord" },
+      "description": "Classified recruitment emails synced from Gmail."
+    },
+    "/users/{userId}/interviews/{interviewId}": {
+      "schema": { "$ref": "#/entities/InterviewRecord" },
+      "description": "Interviews, calendar bindings, and preparation briefings."
+    },
+    "/users/{userId}/agentTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AgentTask" },
+      "description": "Autonomous agent task queue and execution history."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Deduplicated in-app notifications."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit logs for user actions."
+    },
+    "/platformConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Admin-managed SaaS configuration."
+    }
+  }
+}

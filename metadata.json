@@ -1,0 +1,6 @@
+{
+  "name": "JOBORA AI",
+  "description": "Your Career. On Autopilot. Autonomous AI career management, job discovery, tailored CV studio, email & interview intelligence platform by ZendaForge Technologies Limited.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

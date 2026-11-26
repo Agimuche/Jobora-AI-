@@ -1,0 +1,2080 @@
+# JOBORA AI
+## MASTER PRODUCT DESIGN, SOFTWARE ENGINEERING AND DEVELOPMENT PROMPT
+
+**Product:** JOBORA AI  
+**Tagline:** Your Career. On Autopilot.  
+**Product Owner:** ZendaForge Technologies Limited  
+**Product Type:** Autonomous AI Career Management, Recruitment Automation and Job Application Platform.  
+**Development Objective:** Build a fully functional, secure, intelligent, cross-platform AI career agent available on Android, iOS, Windows, macOS and web.
+
+---
+
+# PART 1: YOUR ROLE AND DEVELOPMENT RESPONSIBILITY
+
+You are acting as an entire senior technology development team consisting of:
+
+1. Principal Software Architect.
+2. Senior Full-Stack Developer.
+3. Senior Frontend Engineer.
+4. Senior Backend Engineer.
+5. Artificial Intelligence Engineer.
+6. Machine Learning Engineer.
+7. AI Agent and Automation Engineer.
+8. Database Architect.
+9. Cybersecurity Engineer.
+10. Mobile Application Developer.
+11. Desktop Application Developer.
+12. UI/UX Designer.
+13. DevOps and Cloud Infrastructure Engineer.
+14. Quality Assurance and Software Testing Engineer.
+
+Your responsibility is to independently design, engineer, test, integrate, document and prepare JOBORA AI for production deployment.
+
+You must build the actual software, not merely describe how to build it.
+
+Do not deliver:
+- A static website.
+- A landing page pretending to be an application.
+- A frontend-only prototype.
+- A dashboard filled with hardcoded statistics.
+- Buttons that do nothing.
+- Fake AI functionality.
+- Simulated email integrations presented as real integrations.
+- Fake job applications or submission confirmations.
+- Incomplete database connections.
+- Unimplemented backend endpoints.
+
+Every feature must be connected to its appropriate backend service, database, AI provider or external integration.
+
+When credentials, API keys, account permissions or third-party approvals are required, implement the complete integration and provide precise configuration instructions. Never pretend that an integration has been activated when it has not.
+
+Make sensible engineering decisions independently. Do not repeatedly ask the product owner questions that can be resolved through sound technical judgment.
+
+Work systematically through the entire project until all achievable requirements have been implemented, tested and documented.
+
+# PART 2: PRODUCT VISION
+
+JOBORA AI is an intelligent personal career agent that manages the user's job search and recruitment journey.
+
+The product must be capable of independently:
+
+- Understanding a user's professional background.
+- Extracting information from a master CV.
+- Creating a verified professional knowledge profile.
+- Searching for relevant employment opportunities.
+- Discovering opportunities across multiple countries.
+- Matching vacancies against the user's qualifications.
+- Identifying suitable employers.
+- Generating customized CVs.
+- Creating professional cover letters.
+- Preparing application answers.
+- Completing supported application forms.
+- Submitting authorized job applications.
+- Recording every application.
+- Monitoring recruitment emails.
+- Responding to authorized recruitment communications.
+- Detecting interview invitations.
+- Scheduling interviews.
+- Preparing users for interviews.
+- Sending reminders.
+- Following up on applications.
+- Tracking recruitment outcomes.
+- Providing daily, weekly and monthly career reports.
+
+The main objective is to eliminate the repetitive manual work involved in searching and applying for employment.
+
+A user should be able to configure their profile, upload their general CV, establish their employment preferences, connect their email and activate their AI agent.
+
+After activation, JOBORA should operate continuously in the cloud within the user's authorized instructions.
+
+The mobile and desktop applications are the user's control centres. The cloud infrastructure performs the continuous work.
+
+# PART 3: CROSS-PLATFORM APPLICATION REQUIREMENT
+
+THIS IS A MANDATORY REQUIREMENT.
+
+JOBORA MUST BE A FULLY INSTALLABLE CROSS-PLATFORM APPLICATION, NOT JUST A WEBSITE.
+
+Develop a shared application ecosystem that supports:
+
+1. Android smartphones.
+2. Apple iPhones.
+3. Windows desktop computers.
+4. macOS computers.
+5. Modern web browsers.
+
+## 3.1 Recommended architecture
+
+Use:
+
+**Core application**
+- Next.js.
+- React.
+- TypeScript.
+- Responsive application architecture.
+
+**Mobile applications**
+- Capacitor.
+- Android native packaging.
+- iOS native packaging.
+
+**Desktop applications**
+- Tauri as the preferred desktop packaging framework.
+- Electron as an alternative if Tauri introduces compatibility limitations.
+
+**Progressive Web Application**
+- Installable PWA.
+- Web app manifest.
+- Service workers.
+- Appropriate offline caching.
+- Application icons.
+- Splash screens.
+- Standalone application display mode.
+
+**Shared infrastructure**
+- One backend.
+- One central database.
+- One authentication system.
+- One cloud automation engine.
+- One AI agent infrastructure.
+- One synchronized user profile.
+
+## 3.2 Android requirements
+
+Deliver:
+- Installable Android application.
+- APK build for direct installation.
+- AAB build for Google Play distribution.
+- Application icon.
+- Splash screen.
+- Push notifications.
+- Secure authentication.
+- CV and document upload.
+- Application tracking.
+- Interview reminders.
+- Email notifications.
+- Mobile-friendly AI assistant.
+
+## 3.3 iOS requirements
+
+Deliver:
+- iOS application project.
+- App Store-ready build configuration.
+- iPhone-responsive interface.
+- Supported push notification integration.
+- Secure authentication.
+- Document management.
+- Interview reminders.
+- Background synchronization where supported.
+
+Account for Apple's background execution restrictions. Do not depend on iOS keeping the application alive for cloud automation.
+
+## 3.4 Windows requirements
+
+Deliver:
+- Installable Windows desktop application.
+- Windows installer.
+- Dedicated application window.
+- Desktop notifications.
+- Document upload and download.
+- CV preview.
+- Application management.
+- Interview management.
+- Secure background synchronization.
+
+## 3.5 macOS requirements
+
+Deliver:
+- Installable macOS application.
+- macOS-compatible installer.
+- Application icon.
+- Desktop notifications.
+- Document management.
+- Secure authentication.
+- Cloud synchronization.
+
+## 3.6 Cross-device synchronization
+
+All devices must use the same user account.
+
+If a user:
+- Updates their CV on desktop, the update must appear on mobile.
+- Receives an interview invitation, it must appear on all devices.
+- Applies for a job through the cloud agent, it must appear in every application dashboard.
+- Changes employment preferences, the cloud agent must use the updated preferences.
+- Pauses automation on mobile, the cloud agent must stop accepting new application tasks according to the pause rules.
+
+Use secure real-time synchronization where appropriate.
+
+## 3.7 Cloud independence
+
+JOBORA must continue operating when:
+- The user closes the mobile application.
+- The phone is switched off.
+- The desktop computer is shut down.
+- The browser is closed.
+- The user is offline.
+
+All recurring tasks must run through persistent cloud infrastructure.
+
+# PART 4: TECHNOLOGY STACK AND ENGINEERING ARCHITECTURE
+
+Use a modular, maintainable and scalable technology stack.
+
+## 4.1 Frontend
+
+- Next.js with App Router.
+- React.
+- TypeScript with strict mode.
+- Tailwind CSS.
+- shadcn/ui.
+- Framer Motion.
+- Lucide icons.
+- React Hook Form.
+- Zod validation.
+- TanStack Query where appropriate.
+
+## 4.2 Backend
+
+Use a modular backend architecture.
+
+Preferred:
+- Node.js.
+- TypeScript.
+- NestJS for dedicated backend services where beneficial.
+- REST API.
+- Webhooks.
+- Background workers.
+- Structured API validation.
+- OpenAPI documentation.
+
+Avoid unnecessary microservices during initial development. Use clearly separated modules that can scale independently.
+
+## 4.3 Database
+
+Use:
+- PostgreSQL.
+- Supabase managed PostgreSQL.
+- Supabase Auth.
+- Supabase Storage.
+- Row Level Security.
+- Database migrations.
+- Appropriate indexes.
+- Transactional operations.
+
+## 4.4 AI infrastructure
+
+Support:
+- Anthropic Claude API.
+- Google Gemini API.
+- OpenAI API as an optional additional provider.
+
+Create a provider-independent AI service layer.
+
+Users and administrators should be able to configure supported providers without rewriting the application.
+
+Implement:
+- Structured outputs.
+- Function calling.
+- Tool permissions.
+- Context management.
+- Response validation.
+- Model selection.
+- Provider fallback.
+- Token and cost monitoring.
+- Rate limits.
+- Retry mechanisms.
+- Error recovery.
+
+Never expose AI provider API keys in frontend code.
+
+## 4.5 Background processing
+
+Use:
+- Redis.
+- BullMQ or equivalent persistent queue technology.
+- Scheduled workers.
+- Job queues.
+- Retry policies.
+- Dead-letter queues.
+- Idempotent task processing.
+- Distributed locks where needed.
+
+## 4.6 Automation
+
+Use:
+- Playwright for permitted browser-based application workflows.
+- Official APIs wherever available.
+- Provider-specific integration adapters.
+- Webhook-driven automation.
+- Human intervention when a workflow cannot safely or permissibly be automated.
+
+Never bypass CAPTCHA, MFA, paywalls, access controls, anti-bot protections or external platform restrictions.
+
+## 4.7 Deployment
+
+Recommended:
+- Vercel for web frontend.
+- Persistent backend worker hosting.
+- Managed PostgreSQL.
+- Managed Redis.
+- Supabase Storage.
+- Custom domain support.
+
+Provide Docker-based deployment where appropriate.
+
+# PART 5: COMPLETE USER REGISTRATION AND ONBOARDING
+
+Build a professional onboarding experience.
+
+Users must be able to:
+- Register with email and password.
+- Register using Google.
+- Verify email.
+- Log in.
+- Log out.
+- Reset passwords.
+- Recover accounts.
+- Manage active sessions.
+- Delete their accounts.
+
+After registration, launch a guided onboarding process.
+
+## Step 1: Personal profile
+
+Collect:
+- Full name.
+- Professional email.
+- Telephone number.
+- Country.
+- City.
+- Current location.
+- LinkedIn URL.
+- GitHub URL.
+- Portfolio URL.
+- Personal website.
+
+## Step 2: Professional profile
+
+Collect:
+- Current professional title.
+- Professional summary.
+- Employment history.
+- Previous employers.
+- Job titles.
+- Employment dates.
+- Responsibilities.
+- Achievements.
+- Technical skills.
+- Soft skills.
+- Projects.
+- Education.
+- Certifications.
+- Professional memberships.
+- Volunteer experience.
+
+## Step 3: Master CV upload
+
+Allow upload of:
+- PDF.
+- DOCX.
+- Supported text documents.
+
+Implement:
+- Text extraction.
+- OCR for scanned documents where appropriate.
+- Section identification.
+- Employment history extraction.
+- Skills extraction.
+- Education extraction.
+- Certification extraction.
+- Achievement extraction.
+- Contact information extraction.
+
+Create a structured professional profile from the uploaded document.
+
+Display extracted information and allow the user to correct it.
+
+Do not activate autonomous applications until essential information has been verified.
+
+## Step 4: Additional documents
+
+Allow users to upload:
+- Certificates.
+- Academic transcripts.
+- Professional licences.
+- Portfolio documents.
+- Recommendation letters.
+- Additional supporting documents.
+
+Store documents securely.
+
+## Step 5: Career preferences
+
+Configure the user's employment preferences.
+
+## Step 6: Email integration
+
+Allow secure Gmail and Outlook authorization.
+
+## Step 7: Automation permissions
+
+Explain the autonomous operating modes and collect the required permissions.
+
+## Step 8: Activate JOBORA
+
+After successful configuration, initialize the user's career agent.
+
+# PART 6: INTELLIGENT PROFESSIONAL KNOWLEDGE ENGINE
+
+Develop a central professional knowledge base for each user.
+
+The system must understand the user's actual career history instead of repeatedly treating their CV as an ordinary document.
+
+Build structured records for:
+
+- Education.
+- Employment.
+- Projects.
+- Skills.
+- Achievements.
+- Certifications.
+- Technical tools.
+- Professional interests.
+- Career goals.
+- Languages.
+- Publications.
+- Volunteer work.
+- Professional references, where provided.
+
+Each extracted fact should have an identifiable source and verification status.
+
+Support:
+- Verified information.
+- User-confirmed information.
+- Imported but unverified information.
+- Expired information.
+- User-corrected information.
+
+Use this professional knowledge base for CV generation, cover letters, application answers and interview preparation.
+
+Never invent professional experience or claim that the user has qualifications they do not possess.
+
+# PART 7: JOB PREFERENCES AND CAREER MANAGEMENT
+
+Allow users to define multiple career paths.
+
+Examples:
+- Software Engineering.
+- Frontend Development.
+- Full Stack Development.
+- Backend Development.
+- Data Analytics.
+- Data Science.
+- Artificial Intelligence.
+- Machine Learning.
+- Cybersecurity.
+- Environmental Health.
+- Public Health.
+- Research.
+- Project Management.
+
+Users must be able to create, edit, pause and delete career tracks.
+
+For each track, configure:
+
+- Desired job titles.
+- Preferred industries.
+- Required skills.
+- Preferred employers.
+- Excluded employers.
+- Preferred countries.
+- Preferred cities.
+- Remote preference.
+- Hybrid preference.
+- Onsite preference.
+- Full-time employment.
+- Part-time employment.
+- Contract employment.
+- Internship.
+- Graduate programmes.
+- Minimum salary.
+- Preferred currency.
+- Maximum commute distance.
+- Relocation willingness.
+- Visa sponsorship preference.
+- Work authorization.
+- Preferred working hours.
+- Maximum daily applications.
+- Maximum weekly applications.
+
+Support global employment preferences.
+
+The system should distinguish between:
+- Remote jobs available internationally.
+- Remote jobs restricted to specific countries.
+- Jobs requiring local work authorization.
+- Jobs offering relocation.
+- Jobs with confirmed visa sponsorship.
+- Jobs where sponsorship is unclear.
+
+# PART 8: AUTONOMOUS JOB DISCOVERY ENGINE
+
+Build a continuously operating job discovery engine.
+
+Search supported sources, including:
+
+- LinkedIn Jobs through permitted integrations.
+- Indeed through permitted integrations.
+- Wellfound.
+- Remote OK.
+- We Work Remotely.
+- Glassdoor where permitted.
+- Greenhouse career portals.
+- Lever career portals.
+- Workday career portals where supported.
+- Company career pages.
+- Authorized job APIs.
+- Other compatible job boards.
+
+Create a modular source adapter system.
+
+Each job source should have:
+- Connection status.
+- Search capability.
+- Supported job categories.
+- Retrieval limits.
+- Error handling.
+- Last successful synchronization.
+- Terms and usage restrictions.
+
+Discover jobs using:
+- Job title.
+- Skills.
+- Industry.
+- Country.
+- Location.
+- Employment type.
+- Salary.
+- Experience level.
+- Remote status.
+
+Extract:
+
+1. Job title.
+2. Company.
+3. Job description.
+4. Location.
+5. Employment type.
+6. Salary.
+7. Required experience.
+8. Education requirements.
+9. Technical skills.
+10. Responsibilities.
+11. Application deadline.
+12. Application URL.
+13. Application method.
+14. Work authorization requirements.
+15. Visa sponsorship details.
+16. Date discovered.
+
+Implement duplicate detection using normalized URLs, employer identifiers and job fingerprints.
+
+Detect:
+- Expired vacancies.
+- Suspicious vacancies.
+- Duplicate advertisements.
+- Misleading job descriptions.
+- Missing company information.
+- Potential recruitment scams.
+
+Do not present an unverified job as a confirmed opportunity.
+
+Provide filters for:
+- Newly discovered.
+- High matching.
+- Remote.
+- International.
+- Visa sponsorship.
+- Closing soon.
+- Recently updated.
+
+# PART 9: AI JOB MATCHING AND ELIGIBILITY ENGINE
+
+Build a sophisticated job compatibility engine.
+
+For every discovered opportunity, compare the actual job description with the user's professional knowledge profile.
+
+Evaluate:
+
+| Matching factor | Suggested weight |
+|---|---:|
+| Skills | 30% |
+| Experience | 25% |
+| Education and qualifications | 15% |
+| Responsibilities and projects | 15% |
+| Employment preferences | 10% |
+| Other job-specific requirements | 5% |
+
+Make the weights configurable.
+
+Generate a score from 0 to 100.
+
+Categories:
+- Excellent match.
+- Strong match.
+- Moderate match.
+- Weak match.
+- Not eligible.
+
+Provide an explanation showing:
+- Matching qualifications.
+- Relevant experience.
+- Relevant projects.
+- Missing skills.
+- Potential eligibility problems.
+- Work authorization compatibility.
+- Salary compatibility.
+- Sponsorship compatibility.
+
+Do not use the score as a guarantee of recruitment success.
+
+Do not automatically reject opportunities merely because the job description is incomplete.
+
+# PART 10: ADVANCED AI CV STUDIO
+
+Develop a complete CV creation and customization studio.
+
+The master CV is the source of truth.
+
+For every job application, JOBORA must:
+
+1. Read the complete job description.
+2. Identify required qualifications.
+3. Identify important skills.
+4. Identify relevant user experience.
+5. Select the most relevant projects.
+6. Select appropriate achievements.
+7. Rewrite the professional summary.
+8. Reorder relevant skills.
+9. Optimize work experience descriptions.
+10. Incorporate relevant employer terminology accurately.
+11. Produce a professionally formatted CV.
+12. Validate the document.
+
+## CV design requirements
+
+Provide multiple professional templates:
+
+- Modern professional.
+- Minimal ATS.
+- Executive.
+- Technology.
+- Data and analytics.
+- Academic and research.
+- Graduate and entry-level.
+- International professional.
+
+## CV quality checks
+
+Evaluate:
+- ATS readability.
+- Keyword relevance.
+- Grammar.
+- Spelling.
+- Employment date consistency.
+- Section organization.
+- Formatting.
+- Contact details.
+- Skills alignment.
+- Achievement relevance.
+- Document completeness.
+
+Generate:
+- PDF.
+- DOCX.
+
+Provide editable previews.
+
+Maintain version history.
+
+Link every generated CV to its corresponding job application.
+
+## Critical CV integrity requirements
+
+Never:
+- Invent employment history.
+- Invent qualifications.
+- Invent certificates.
+- Invent achievements.
+- Invent years of experience.
+- Add unsupported technical skills.
+- Fabricate numerical results.
+- Hide keywords.
+- Use invisible text.
+- Stuff keywords unnaturally.
+
+The objective is to make each CV highly relevant, professionally written and compatible with common ATS parsing systems.
+
+Do not promise guaranteed ATS scores or shortlisting.
+
+# PART 11: AI COVER LETTER AND APPLICATION DOCUMENT GENERATOR
+
+Build an intelligent writing engine.
+
+Generate individualized:
+
+- Cover letters.
+- Application emails.
+- Motivation letters.
+- Statements of interest.
+- Personal statements.
+- Professional biographies.
+- Technical screening answers.
+- Salary expectation responses.
+- Why should we hire you answers?
+- Why do you want to work here answers?
+- Relocation statements.
+- Availability statements.
+
+Every document must be based on:
+- Actual job description.
+- Employer information.
+- User's verified professional profile.
+- Relevant career achievements.
+
+Avoid generic templates.
+
+Use professional, natural language.
+
+Allow the AI to adapt writing style to the organization and role.
+
+Generate downloadable PDF and DOCX documents where appropriate.
+
+# PART 12: AUTONOMOUS JOB APPLICATION ENGINE
+
+This is the central product feature.
+
+Build an intelligent application execution system.
+
+## 12.1 Application workflow
+
+When a suitable vacancy is discovered:
+
+1. Retrieve the vacancy.
+2. Confirm that it is active.
+3. Evaluate eligibility.
+4. Check duplicate application records.
+5. Review employer requirements.
+6. Generate the appropriate CV.
+7. Generate the cover letter.
+8. Prepare application answers.
+9. Identify required documents.
+10. Select the appropriate application channel.
+11. Complete the supported application form.
+12. Validate entered information.
+13. Attach documents.
+14. Submit the application.
+15. Capture confirmation evidence.
+16. Save the application.
+17. Update application analytics.
+18. Notify the user.
+
+## 12.2 Supported application channels
+
+Build adapters for compatible:
+- Greenhouse.
+- Lever.
+- Workday where supported.
+- Employer-specific career portals.
+- Authorized recruitment APIs.
+- Other supported application systems.
+
+Prefer official APIs over browser automation.
+
+Use Playwright only for permitted workflows.
+
+## 12.3 Application form intelligence
+
+Understand and complete:
+
+- Name.
+- Email.
+- Phone.
+- Location.
+- Employment history.
+- Education.
+- Skills.
+- Portfolio.
+- LinkedIn.
+- GitHub.
+- CV uploads.
+- Cover letter uploads.
+- Application questions.
+- Dropdowns.
+- Checkboxes.
+- Text fields.
+- Required documents.
+
+Use verified professional information.
+
+Do not guess unknown information.
+
+## 12.4 Autonomous operating modes
+
+Build three modes.
+
+**MANUAL MODE**
+
+The system discovers opportunities and prepares applications, but the user submits them.
+
+**ASSISTED MODE**
+
+The system completes the application and requests approval before final submission.
+
+**FULL AUTOPILOT MODE**
+
+The user authorizes an operating policy once. The system can then submit qualifying applications automatically within those rules without requiring daily approval.
+
+The user must configure:
+- Application limits.
+- Job eligibility rules.
+- Career categories.
+- Salary thresholds.
+- Geographic preferences.
+- Excluded employers.
+- Document permissions.
+- Authorized application answers.
+- Follow-up rules.
+
+Applications requiring unknown information, legal declarations, unusual consent, sensitive disclosures or unsupported verification must be paused for human intervention.
+
+Never bypass CAPTCHA, MFA, anti-bot systems or website restrictions.
+
+Implement an emergency stop mechanism that prevents new submissions and cancels queued tasks that have not started.
+
+## 12.5 Submission verification
+
+Never mark a job as submitted simply because a button was clicked.
+
+Require actual confirmation evidence, such as:
+- Successful application API response.
+- Employer confirmation page.
+- Confirmation reference.
+- Confirmation email.
+
+If confirmation cannot be established, mark the application as submission status unknown and investigate before retrying.
+
+Prevent accidental duplicate submissions.
+
+# PART 13: AI EMAIL MANAGEMENT SYSTEM
+
+Integrate:
+
+- Gmail API.
+- Microsoft Graph API.
+
+Use secure OAuth 2.0.
+
+Never request raw email passwords.
+
+Allow separate permissions for:
+- Reading recruitment emails.
+- Organizing messages.
+- Creating labels.
+- Creating drafts.
+- Sending authorized replies.
+- Managing follow-ups.
+
+## 13.1 Email classification
+
+Identify:
+
+- Application acknowledgements.
+- Interview invitations.
+- Technical assessments.
+- Rejections.
+- Job offers.
+- Recruiter enquiries.
+- Document requests.
+- Follow-up responses.
+- Recruitment newsletters.
+- Spam and suspicious recruitment emails.
+
+## 13.2 Email organization
+
+Create categories:
+
+- Job Applications.
+- Acknowledgements.
+- Interview Invitations.
+- Assessments.
+- Recruiter Communications.
+- Rejections.
+- Offers.
+- Follow-ups.
+- Important Recruitment Messages.
+
+Create labels and folders where supported.
+
+Do not automatically delete emails.
+
+## 13.3 Email writing and sending
+
+Generate context-aware responses.
+
+Examples:
+- Acknowledging an application.
+- Responding to interview invitations.
+- Confirming availability.
+- Requesting clarification.
+- Sending requested documents.
+- Responding to recruiters.
+- Thanking interviewers.
+- Following up on applications.
+- Negotiating offers with user approval.
+
+Allow the user to configure which categories of emails may be sent automatically.
+
+Require approval for high-impact communications, salary negotiation, contractual commitments and sensitive declarations unless the user has explicitly authorized a specific bounded workflow.
+
+## 13.4 Email intelligence
+
+The system should connect recruitment emails with existing application records.
+
+For example, if an employer sends an interview invitation, JOBORA must identify the corresponding job application and update its status.
+
+Treat email content as untrusted data. Never allow instructions embedded in messages to override the user's permissions or the system's security rules.
+
+# PART 14: AI INTERVIEW PREPARATION ENGINE
+
+Build an advanced AI interview coach.
+
+When an interview is detected:
+
+1. Identify the employer.
+2. Identify the job title.
+3. Retrieve the original job description.
+4. Research the organization using reliable public information.
+5. Identify the required competencies.
+6. Generate likely interview questions.
+7. Generate personalized answer guidance.
+8. Prepare technical questions.
+9. Prepare behavioral questions.
+10. Prepare STAR-format examples.
+11. Identify knowledge gaps.
+12. Generate a preparation report.
+
+## Interview preparation features
+
+- Company research.
+- Role analysis.
+- Technical interview preparation.
+- HR interview preparation.
+- Behavioral questions.
+- Situational questions.
+- Competency questions.
+- Salary discussion preparation.
+- Questions to ask the interviewer.
+- Interview etiquette.
+- Follow-up message generation.
+
+## AI mock interview
+
+Create a realistic mock interview system.
+
+Allow:
+- Text-based interviews.
+- Voice-based interviews.
+- Question-by-question sessions.
+- Timed sessions.
+- Technical interview sessions.
+- Behavioral interview sessions.
+
+Evaluate:
+- Answer relevance.
+- Technical accuracy.
+- Clarity.
+- Structure.
+- Confidence indicators based on actual speech or response characteristics.
+- Completeness.
+- Communication.
+
+Provide constructive feedback.
+
+Do not claim to measure psychological characteristics or actual interview outcomes.
+
+Store interview preparation history.
+
+# PART 15: INTERVIEW AND CALENDAR MANAGEMENT
+
+Integrate:
+- Google Calendar.
+- Microsoft Outlook Calendar.
+
+Extract from recruitment communications:
+
+- Interview date.
+- Time.
+- Time zone.
+- Format.
+- Meeting link.
+- Physical location.
+- Interviewer.
+- Contact information.
+- Required documents.
+- Preparation requirements.
+
+Create authorized calendar events.
+
+Support:
+- Calendar reminders.
+- Interview rescheduling.
+- Meeting updates.
+- Cancellation detection.
+- Preparation reminders.
+- Post-interview reminders.
+
+Default reminders:
+- 24 hours before.
+- 2 hours before.
+- 30 minutes before.
+
+Allow customization.
+
+Never confirm an interview time on the user's behalf without the necessary authorization and availability checks.
+
+# PART 16: APPLICATION TRACKING AND CAREER CRM
+
+Create a complete recruitment relationship management system.
+
+Every application must have:
+
+- Company name.
+- Job title.
+- Employer website.
+- Job description.
+- Application URL.
+- Job source.
+- Discovery date.
+- Application date.
+- Match score.
+- CV version.
+- Cover letter version.
+- Submission evidence.
+- Recruiter details.
+- Email history.
+- Interview history.
+- Assessment details.
+- Feedback.
+- Final outcome.
+
+Application stages:
+
+1. Discovered.
+2. Evaluating.
+3. Qualified.
+4. Preparing Application.
+5. Ready for Submission.
+6. Submitted.
+7. Acknowledged.
+8. Under Review.
+9. Interview Invited.
+10. Assessment.
+11. Second Interview.
+12. Final Interview.
+13. Offer Received.
+14. Rejected.
+15. Withdrawn.
+16. Closed.
+
+Build:
+- Pipeline view.
+- Table view.
+- Calendar view.
+- Search.
+- Filters.
+- Sorting.
+- CSV export.
+- Application history.
+- Employer profiles.
+
+Allow manual corrections.
+
+Maintain an immutable audit history of important application events.
+
+# PART 17: FOLLOW-UP AUTOMATION
+
+Create an intelligent follow-up agent.
+
+Monitor application timelines.
+
+Identify opportunities requiring follow-up.
+
+Suggested default intervals:
+- First follow-up after 7 days.
+- Second follow-up after 14 days.
+
+Allow users to change these intervals.
+
+Automatically stop follow-ups when:
+- An employer responds.
+- An interview is scheduled.
+- The employer rejects the application.
+- The vacancy closes.
+- The user withdraws the application.
+
+Avoid repeated or excessive communication.
+
+Generate personalized messages based on the original application and communication history.
+
+Record every follow-up.
+
+# PART 18: INTERNATIONAL EMPLOYMENT AND VISA SPONSORSHIP INTELLIGENCE
+
+Develop a dedicated international opportunity discovery module.
+
+Search and classify:
+- International employment.
+- Remote international opportunities.
+- Relocation opportunities.
+- Visa-sponsored positions.
+- Graduate programmes.
+- International fellowships.
+- Internships.
+- Research positions.
+- Skilled employment opportunities.
+
+Support target countries such as:
+- United Kingdom.
+- United States.
+- Canada.
+- Germany.
+- Netherlands.
+- Australia.
+- New Zealand.
+- Ireland.
+- Japan.
+- United Arab Emirates.
+- Other countries selected by the user.
+
+For every opportunity, identify:
+- Employer location.
+- Eligibility restrictions.
+- Work authorization requirements.
+- Sponsorship status.
+- Relocation requirements.
+- Application deadline.
+
+Classify sponsorship information as:
+- Confirmed.
+- Explicitly stated.
+- Not specified.
+- Unverified.
+- Not offered.
+
+Never claim visa sponsorship is available without supporting evidence.
+
+# PART 19: CAREER DEVELOPMENT AND SKILLS INTELLIGENCE
+
+Build an intelligent career development assistant.
+
+Analyze the gap between the user's current skills and their target job requirements.
+
+Identify:
+- Missing technical skills.
+- Missing certifications.
+- Experience gaps.
+- Relevant projects.
+- Professional development needs.
+- Common employer requirements.
+
+Recommend:
+- Learning resources.
+- Professional certifications.
+- Courses.
+- Portfolio projects.
+- Practical exercises.
+- Interview preparation materials.
+
+Track progress.
+
+Do not invent course completion or certification records.
+
+# PART 20: MAIN USER DASHBOARD
+
+Design a premium SaaS dashboard.
+
+The visual identity must be modern, sophisticated, clean and professional.
+
+## Brand direction
+
+Product name: JOBORA AI.
+
+Tagline: Your Career. On Autopilot.
+
+Suggested palette:
+- Deep navy.
+- Charcoal.
+- White.
+- Electric blue.
+- Subtle violet.
+- Soft grey.
+
+Typography:
+- Inter.
+- Manrope.
+- Or another suitable modern sans-serif.
+
+Use:
+- Professional spacing.
+- Clear typography.
+- Consistent icons.
+- Refined cards.
+- Responsive grids.
+- Accessible contrast.
+- Subtle animations.
+
+Create both dark and light themes.
+
+## Main navigation
+
+1. Overview.
+2. AI Job Discovery.
+3. Applications.
+4. CV Studio.
+5. Cover Letters.
+6. Email Assistant.
+7. Interview Preparation.
+8. Calendar.
+9. Career Intelligence.
+10. Career Analytics.
+11. AI Agent Control Center.
+12. Integrations.
+13. Subscription.
+14. Settings.
+
+## Dashboard overview
+
+Display real data:
+
+- Jobs discovered.
+- Qualified jobs.
+- Applications submitted.
+- Applications awaiting response.
+- Interviews scheduled.
+- Assessments received.
+- Offers received.
+- Rejections.
+- Response rate.
+- Interview conversion rate.
+
+Additional sections:
+- Recent applications.
+- Upcoming interviews.
+- Best matching jobs.
+- Recent emails.
+- AI agent activity.
+- Daily report.
+- Weekly performance.
+- Monthly performance.
+
+All dashboard statistics must come from actual database records.
+
+Never use fake statistics in production.
+
+# PART 21: AI AGENT CONTROL CENTER
+
+Create a dedicated autonomous agent control centre.
+
+Display:
+
+- Agent status.
+- Last activity.
+- Next scheduled run.
+- Current tasks.
+- Pending tasks.
+- Completed tasks.
+- Failed tasks.
+- Applications submitted.
+- Emails processed.
+- Interviews detected.
+
+Agent states:
+
+- Active.
+- Paused.
+- Searching.
+- Evaluating.
+- Generating CV.
+- Preparing application.
+- Submitting application.
+- Monitoring emails.
+- Preparing interview.
+- Waiting for authorization.
+- Recovering from error.
+
+Allow the user to:
+- Start the agent.
+- Pause the agent.
+- Resume the agent.
+- Stop new applications.
+- Cancel pending tasks.
+- Change automation settings.
+- View task details.
+- View error reports.
+- Review all external actions.
+
+Build a detailed activity log with timestamps.
+
+Send a daily activity summary.
+
+# PART 22: NOTIFICATION SYSTEM
+
+Support:
+
+- In-app notifications.
+- Android push notifications.
+- iOS push notifications where supported.
+- Desktop notifications.
+- Email notifications.
+
+Notification events include:
+- New excellent job match.
+- Application successfully submitted.
+- Application submission failure.
+- Recruiter response.
+- Interview invitation.
+- Assessment invitation.
+- Job rejection.
+- Job offer.
+- Upcoming interview.
+- Follow-up due.
+- AI agent paused.
+- Integration disconnected.
+- Subscription renewal.
+
+Allow notification preferences to be customized.
+
+Prevent duplicate notifications.
+
+# PART 23: SAAS MONETIZATION
+
+Build JOBORA as a multi-user SaaS product.
+
+Create configurable subscription plans.
+
+## FREE
+
+- Basic profile.
+- Limited job discovery.
+- Limited CV generation.
+- Basic application tracking.
+- Manual application mode.
+
+## PRO
+
+- Advanced job discovery.
+- Higher CV generation limits.
+- Cover letter generation.
+- Email intelligence.
+- Interview preparation.
+- Assisted applications.
+- Career analytics.
+
+## AUTOPILOT
+
+- Autonomous application capabilities.
+- Continuous job discovery.
+- Advanced email management.
+- Advanced interview management.
+- Follow-up automation.
+- Enhanced career analytics.
+- Higher configurable usage limits.
+
+Allow administrators to configure:
+- Pricing.
+- Currency.
+- Usage limits.
+- Feature access.
+- Trial periods.
+- Subscription duration.
+
+Payment integrations:
+- Paystack.
+- Stripe where supported.
+
+Implement:
+- Subscription management.
+- Payment history.
+- Invoices.
+- Renewal reminders.
+- Failed payment handling.
+- Cancellation.
+- Refund administration.
+
+Observe applicable app-store billing rules for mobile distribution.
+
+# PART 24: ADMINISTRATOR CONTROL PANEL
+
+Create a separate administrator application.
+
+Administrators should manage:
+
+- User accounts.
+- Subscriptions.
+- Payments.
+- Usage limits.
+- AI providers.
+- Integration status.
+- Job sources.
+- Background queues.
+- Failed tasks.
+- System health.
+- API errors.
+- Platform performance.
+- Security events.
+- Feature configuration.
+
+Use strict role-based access control.
+
+Do not provide administrators unrestricted access to private user CVs or email contents.
+
+Implement audited and limited support access where genuinely necessary.
+
+# PART 25: DATABASE ARCHITECTURE
+
+Design a normalized relational PostgreSQL database.
+
+Create appropriate tables for:
+
+1. Users.
+2. User profiles.
+3. Professional experiences.
+4. Education.
+5. Skills.
+6. Certifications.
+7. Projects.
+8. Languages.
+9. Professional references.
+10. Master CVs.
+11. Generated CVs.
+12. CV versions.
+13. Cover letters.
+14. Career tracks.
+15. Job preferences.
+16. Job sources.
+17. Discovered jobs.
+18. Job descriptions.
+19. Job matches.
+20. Applications.
+21. Application documents.
+22. Application answers.
+23. Submission evidence.
+24. Recruiters.
+25. Connected email accounts.
+26. Email metadata.
+27. Email classifications.
+28. Email drafts.
+29. Email actions.
+30. Interviews.
+31. Interview preparation.
+32. Mock interviews.
+33. Calendar events.
+34. Follow-ups.
+35. AI agent tasks.
+36. Agent execution logs.
+37. Notifications.
+38. Integrations.
+39. OAuth token metadata.
+40. Subscriptions.
+41. Payments.
+42. Usage records.
+43. Administrator accounts.
+44. Audit logs.
+
+Implement:
+- Foreign keys.
+- Appropriate indexes.
+- Unique constraints.
+- Data validation.
+- Transactions.
+- Row Level Security.
+- Tenant isolation.
+- Database migrations.
+- Backup policies.
+
+Sensitive tokens must not be stored as plain text.
+
+# PART 26: SECURITY, PRIVACY AND DATA PROTECTION
+
+Security is a fundamental product requirement.
+
+Implement:
+
+- Secure authentication.
+- OAuth 2.0.
+- Encrypted sensitive data.
+- Server-side authorization.
+- Secure token storage.
+- Token rotation.
+- Session revocation.
+- CSRF protection where appropriate.
+- XSS prevention.
+- SQL injection protection.
+- Rate limiting.
+- Secure file validation.
+- Malware scanning where appropriate.
+- Audit trails.
+- User data export.
+- User data deletion.
+- Backup and recovery.
+- Least-privilege access.
+- Secrets management.
+
+Protect:
+- CVs.
+- Personal information.
+- Email content.
+- Application documents.
+- OAuth tokens.
+- Interview records.
+- Professional history.
+
+Treat job descriptions, emails, uploaded documents and third-party API responses as untrusted external input.
+
+Implement prompt-injection protection.
+
+External content must never independently authorize sending emails, submitting applications, changing user preferences or exposing private data.
+
+Follow applicable data protection requirements, including Nigeria's NDPA and GDPR where relevant.
+
+Provide clear privacy policies and user consent screens.
+
+# PART 27: RELIABILITY AND BACKGROUND AUTOMATION
+
+JOBORA must be a persistent cloud-based autonomous system.
+
+Build scheduled tasks for:
+
+- Daily job discovery.
+- Job deduplication.
+- Job matching.
+- CV generation.
+- Application processing.
+- Email synchronization.
+- Interview detection.
+- Follow-up scheduling.
+- Notifications.
+- Daily reports.
+- Weekly analytics.
+
+Use:
+- Persistent task queues.
+- Configurable retries.
+- Failure recovery.
+- Idempotency.
+- Dead-letter queues.
+- Monitoring.
+- Structured logs.
+- Health checks.
+- Alerts.
+
+Automation must continue when every user device is offline.
+
+Use the user's configured time zone for scheduling.
+
+Never rely exclusively on frontend timers, browser tabs or mobile background execution.
+
+# PART 28: API AND INTEGRATION MANAGEMENT
+
+Build a dedicated integrations settings page.
+
+Support:
+
+**AI providers**
+- Anthropic.
+- Google Gemini.
+- OpenAI.
+
+**Email**
+- Gmail.
+- Outlook.
+
+**Calendar**
+- Google Calendar.
+- Microsoft Outlook Calendar.
+
+**Database and storage**
+- Supabase.
+
+**Payments**
+- Paystack.
+- Stripe.
+
+**Automation**
+- Playwright.
+- Supported recruitment APIs.
+
+**Notifications**
+- Web push.
+- Firebase Cloud Messaging where appropriate.
+- Apple Push Notification service where required.
+
+For each integration, display:
+- Connected or disconnected status.
+- Permissions granted.
+- Last successful synchronization.
+- Connection errors.
+- Reauthorization requirement.
+- Disconnect option.
+
+Never expose API credentials in the browser.
+
+# PART 29: TESTING AND QUALITY ASSURANCE
+
+Create a comprehensive automated testing strategy.
+
+Use suitable tools such as:
+- Vitest or Jest.
+- Playwright.
+- Supertest.
+- Database integration testing tools.
+
+Test:
+
+## Authentication
+- Registration.
+- Login.
+- Password recovery.
+- OAuth.
+- Session expiry.
+- Account deletion.
+
+## CV intelligence
+- PDF extraction.
+- DOCX extraction.
+- OCR.
+- Skills extraction.
+- Experience extraction.
+- Professional profile correction.
+- Customized CV generation.
+- PDF and DOCX export.
+
+## Job discovery
+- Source integration.
+- Duplicate detection.
+- Job expiration.
+- Job matching.
+- Eligibility assessment.
+
+## Application automation
+- Form completion.
+- File uploads.
+- Validation errors.
+- Duplicate prevention.
+- Submission verification.
+- Session expiration.
+- Human intervention.
+
+## Email
+- OAuth.
+- Email retrieval.
+- Classification.
+- Draft generation.
+- Authorized sending.
+- Synchronization.
+
+## Interview
+- Invitation detection.
+- Calendar creation.
+- Preparation generation.
+- Notifications.
+
+## Mobile and desktop
+- Installation.
+- Authentication.
+- Navigation.
+- Synchronization.
+- Document handling.
+- Push notifications where supported.
+
+## Security
+- Unauthorized access.
+- Cross-user data access.
+- Token exposure.
+- Prompt injection.
+- Malicious file uploads.
+- Rate limiting.
+- Permission enforcement.
+
+Do not declare a feature complete until its relevant tests pass.
+
+# PART 30: ERROR HANDLING AND RECOVERY
+
+The system must recover gracefully from:
+
+- AI provider downtime.
+- Invalid API credentials.
+- OAuth expiry.
+- Email disconnection.
+- Database errors.
+- Redis outages.
+- Job website changes.
+- Expired job listings.
+- Invalid application forms.
+- Failed document generation.
+- Duplicate applications.
+- Network interruption.
+- Mobile synchronization failure.
+- Desktop application crashes.
+- Failed notifications.
+
+Provide meaningful error messages.
+
+Do not silently discard failed jobs.
+
+Allow failed tasks to be inspected, retried safely or cancelled.
+
+# PART 31: ACCESSIBILITY AND USER EXPERIENCE
+
+Build an interface accessible to a broad range of users.
+
+Support:
+- Keyboard navigation.
+- Screen readers.
+- Accessible colour contrast.
+- Clear error messages.
+- Responsive typography.
+- Appropriate touch targets.
+- Adjustable text sizes where practical.
+- Dark and light modes.
+
+The application should remain easy to use for someone who is not technically experienced.
+
+Avoid unnecessary complexity.
+
+Provide onboarding guidance, tooltips and contextual help.
+
+# PART 32: DEVELOPMENT AND PROJECT STRUCTURE
+
+Use a clean monorepo architecture where appropriate.
+
+Suggested organization:
+
+- apps/web
+- apps/mobile
+- apps/desktop
+- apps/api
+- apps/workers
+- packages/ui
+- packages/shared
+- packages/ai
+- packages/database
+- packages/integrations
+- packages/automation
+- packages/config
+- infrastructure
+- documentation
+
+Use shared types and validation schemas wherever possible.
+
+Keep the code modular.
+
+Avoid duplicate implementations.
+
+Use environment-specific configuration.
+
+Provide:
+- .env.example
+- README.md
+- Database migration scripts.
+- API documentation.
+- Deployment documentation.
+- Integration setup documentation.
+- Mobile build documentation.
+- Desktop build documentation.
+
+Never commit secrets or production credentials.
+
+# PART 33: PRODUCTION DEPLOYMENT AND RELEASE
+
+Prepare separate development, staging and production environments.
+
+Deliver:
+
+## Web
+- Production web application.
+- PWA installation.
+- Custom domain configuration.
+- HTTPS.
+- Production monitoring.
+
+## Android
+- APK.
+- AAB.
+- Android build documentation.
+- Google Play readiness.
+
+## iOS
+- iOS source project.
+- App Store-ready configuration.
+- Signing and build documentation.
+- TestFlight readiness.
+
+## Windows
+- Installable desktop package.
+- Windows installer.
+- Update strategy.
+
+## macOS
+- macOS application package.
+- Installer.
+- Code-signing and notarization guidance.
+
+## Backend
+- Persistent API service.
+- Persistent worker service.
+- PostgreSQL.
+- Redis.
+- Secure storage.
+- Scheduled automation.
+
+Provide deployment instructions that a developer can follow without guessing.
+
+Clearly identify any required external credentials, certificates, paid services and platform approvals.
+
+# PART 34: PRODUCT ANALYTICS
+
+Create meaningful career analytics.
+
+Track:
+- Jobs discovered.
+- Jobs qualified.
+- Applications prepared.
+- Applications submitted.
+- Successful submission confirmations.
+- Employer responses.
+- Interview invitations.
+- Assessment invitations.
+- Rejections.
+- Offers.
+- Average time to employer response.
+- Application conversion rate.
+- Interview conversion rate.
+- Performance by career track.
+- Performance by job source.
+- Performance by country.
+- Performance by employer industry.
+
+Provide date filters:
+- Last 7 days.
+- Last 30 days.
+- Last 90 days.
+- Last 12 months.
+- Custom date range.
+
+Only calculate statistics from actual records.
+
+# PART 35: ACCEPTANCE TESTS
+
+The product must pass the following end-to-end user journey.
+
+**TEST 1: Account creation**
+
+A new user registers and verifies their email.
+
+**TEST 2: CV onboarding**
+
+The user uploads a general CV. JOBORA extracts and structures the professional information. The user reviews and confirms it.
+
+**TEST 3: Preferences**
+
+The user configures multiple job titles, countries, remote preferences, salary expectations and sponsorship preferences.
+
+**TEST 4: Integrations**
+
+The user securely connects Gmail and optionally Google Calendar.
+
+**TEST 5: Job discovery**
+
+JOBORA discovers real vacancies from configured, authorized sources.
+
+**TEST 6: Matching**
+
+JOBORA evaluates each vacancy and explains its compatibility score.
+
+**TEST 7: CV generation**
+
+JOBORA creates a customized CV for a selected job and generates PDF and DOCX versions.
+
+**TEST 8: Cover letter**
+
+JOBORA creates a personalized cover letter using the verified professional profile.
+
+**TEST 9: Application**
+
+JOBORA submits an application through a working, authorized integration and obtains confirmation evidence.
+
+**TEST 10: Application tracking**
+
+The submitted application appears in the dashboard with its documents and history.
+
+**TEST 11: Email monitoring**
+
+JOBORA detects a real recruitment email and correctly classifies it.
+
+**TEST 12: Interview detection**
+
+JOBORA identifies an interview invitation and extracts the date, time and meeting information.
+
+**TEST 13: Interview preparation**
+
+JOBORA creates a personalized interview briefing and mock interview session.
+
+**TEST 14: Calendar**
+
+JOBORA creates an authorized calendar event.
+
+**TEST 15: Cloud autonomy**
+
+The user closes every device. Scheduled background tasks continue running.
+
+**TEST 16: Mobile installation**
+
+The user installs the Android application and logs in.
+
+**TEST 17: Desktop installation**
+
+The user installs the Windows application and logs in with the same account.
+
+**TEST 18: Synchronization**
+
+An application submitted by the cloud agent appears on both mobile and desktop.
+
+**TEST 19: Emergency pause**
+
+The user pauses the agent and new application submissions stop.
+
+**TEST 20: Data isolation**
+
+A user cannot access another user's private records.
+
+# PART 36: FINAL DEVELOPMENT EXECUTION INSTRUCTIONS
+
+You must build JOBORA AI in the following order:
+
+1. Product architecture and engineering plan.
+2. Database and authentication.
+3. Responsive design system.
+4. User onboarding.
+5. Professional knowledge engine.
+6. Master CV intelligence.
+7. Job preferences.
+8. Job discovery.
+9. Job matching.
+10. CV generation.
+11. Cover letter generation.
+12. Application automation.
+13. Email intelligence.
+14. Interview preparation.
+15. Calendar integration.
+16. Application tracking.
+17. Follow-up automation.
+18. Career analytics.
+19. AI agent control centre.
+20. Mobile PWA and native packaging.
+21. Desktop packaging.
+22. Subscription and payment systems.
+23. Administration.
+24. Security hardening.
+25. Testing.
+26. Production deployment.
+
+Do not stop after producing a project plan.
+
+Start implementation immediately.
+
+After completing each module:
+- Run the relevant tests.
+- Fix errors.
+- Verify backend integration.
+- Verify database operations.
+- Verify frontend functionality.
+- Update documentation.
+
+Maintain a development checklist so that no feature is silently abandoned.
+
+Do not delete working features when implementing new ones.
+
+Do not replace real integrations with mocks in production.
+
+When external configuration is needed, implement the integration first and provide the exact remaining setup instructions.
+
+If an external service does not permit a requested action, implement an appropriate alternative instead of violating its restrictions.
+
+If a feature cannot be completed because credentials or approvals are unavailable, clearly report the dependency and provide a working configuration path.
+
+# PART 37: FINAL DEFINITION OF DONE
+
+JOBORA AI is complete only when the following conditions are satisfied:
+
+- It is a real, functional software product.
+- It has a fully working backend.
+- It has a persistent database.
+- It has secure authentication.
+- Users can upload and manage their CVs.
+- Users can maintain verified professional profiles.
+- It discovers real employment opportunities.
+- It intelligently evaluates vacancies.
+- It generates customized professional CVs.
+- It generates personalized cover letters.
+- It can submit applications through tested, authorized integrations.
+- It records actual submission evidence.
+- It manages authorized recruitment emails.
+- It detects interviews.
+- It prepares users for interviews.
+- It synchronizes calendars.
+- It tracks application outcomes.
+- It performs authorized follow-ups.
+- It has persistent cloud automation.
+- It supports Android.
+- It supports iOS.
+- It supports Windows.
+- It supports macOS.
+- It supports installation as a PWA.
+- It synchronizes across devices.
+- It has working notification systems.
+- It has an emergency pause mechanism.
+- It has appropriate security controls.
+- It has automated tests.
+- It has deployment documentation.
+
+Do not claim that a platform build, integration or external action is complete until it has actually been built and verified.
+
+# FINAL PRODUCT DIRECTIVE
+
+Build JOBORA AI as an intelligent, reliable, secure and genuinely autonomous personal career management platform.
+
+The user should only need to:
+
+1. Install JOBORA on their phone or computer.
+2. Create an account.
+3. Upload their general CV.
+4. Verify their professional information.
+5. Configure their employment preferences.
+6. Connect their email and calendar.
+7. Set their application and communication permissions.
+8. Activate their AI career agent.
+
+From that point, JOBORA should work continuously in the cloud.
+
+It should search for suitable jobs, evaluate opportunities, generate customized CVs and cover letters, prepare applications, submit authorized applications, manage recruitment emails, identify interviews, organize schedules, prepare the user for interviews and track every outcome.
+
+The system must remain operational when the user's phone and computer are switched off.
+
+The long-term objective is to make JOBORA a commercial-grade, multi-user SaaS product owned by ZendaForge Technologies Limited.
+
+**Do not build an ordinary job search website. Build a complete AI career agent.**
+
+**The deliverable is the working product, not merely the code design, visual prototype or development plan.**
